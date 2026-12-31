@@ -1,35 +1,41 @@
 import { BRAND_NAME, WHATSAPP_NUMBER, PRODUCTS, DELIVERY_FEE, FREE_DELIVERY_THRESHOLD } from './config.js';
 
-// Gestionnaire du panier dans le localStorage
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-function saveCart() {
-    localStorage.setItem('cart', JSON.stringify(cart));
+function updateUI() {
+    document.getElementById('cart-count').innerText = cart.length;
+    // Mise à jour simple du total pour l'exemple
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('cart-total').innerText = total;
 }
 
-// Initialisation
-document.getElementById('brand-name').innerText = BRAND_NAME;
+window.toggleCart = () => {
+    document.getElementById('cart-drawer').classList.toggle('hidden');
+};
 
-// Rendu des produits
-const container = document.getElementById('products');
-PRODUCTS.forEach(p => {
-    const div = document.createElement('div');
-    div.className = 'product-card';
-    div.innerHTML = `<h3>${p.name}</h3>
-    <select id="select-${p.id}">
-        ${p.variants.map(v => `<option value="${v.price}">${v.weight} - ${v.price} DH</option>`).join('')}
-    </select>
-    <button onclick="addToCart(${p.id})">Ajouter</button>`;
-    container.appendChild(div);
-});
-
-// Fonction globale pour le bouton
 window.addToCart = (id) => {
     const price = parseInt(document.getElementById(`select-${id}`).value);
     const weight = document.getElementById(`select-${id}`).options[document.getElementById(`select-${id}`).selectedIndex].text;
     const name = PRODUCTS.find(p => p.id === id).name;
-
     cart.push({ name, weight, price });
-    saveCart();
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateUI();
     alert('Ajouté au panier !');
 };
+
+document.getElementById('checkout-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    const fee = total >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+    const finalTotal = total + fee;
+
+    let message = `Bonjour, je souhaite commander sur ${BRAND_NAME} :\n`;
+    cart.forEach(item => message += `- ${item.name} (${item.weight}) : ${item.price} DH\n`);
+    message += `\nTotal TTC : ${finalTotal} DH\n`;
+    message += `Adresse : ${document.getElementById('address').value}, ${document.getElementById('city').value}\n`;
+    message += `Client : ${document.getElementById('name').value} (${document.getElementById('phone').value})`;
+
+    window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+});
+
+updateUI();

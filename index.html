@@ -5,13 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="css/style.css">
-    <title>Amlou Souss</title>
+    <title>Amlou Souss - Boutique Artisanale</title>
 </head>
 <body>
     <header>
-        <h1 id="brand-name">Chargement...</h1>
+        <h1 id="brand-name">Amlou Souss</h1>
+        <button onclick="toggleCart()">Panier (<span id="cart-count">0</span>)</button>
     </header>
+
     <main id="products" class="product-list"></main>
+
+    <!-- Panier -->
+    <div id="cart-drawer" class="hidden">
+        <h2>Votre Panier</h2>
+        <div id="cart-items"></div>
+        <p>Total : <span id="cart-total">0</span> DH</p>
+
+        <!-- Formulaire -->
+        <form id="checkout-form">
+            <input type="text" id="name" placeholder="Nom complet" required>
+            <input type="text" id="phone" placeholder="Téléphone" required>
+            <input type="text" id="city" placeholder="Ville" required>
+            <input type="text" id="address" placeholder="Adresse" required>
+            <button type="submit">Commander sur WhatsApp</button>
+        </form>
+    </div>
 
     <script type="module" src="js/app.js"></script>
 </body>

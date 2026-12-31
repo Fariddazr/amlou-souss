@@ -16,3 +16,5 @@ h1 { color: var(--almond-brown); }
 
 /* ... Styles simplifiés pour la démo ... */
 button { background: var(--argan-gold); color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; }
+
+.hidden { display: none; }
