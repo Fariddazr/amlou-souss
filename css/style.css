@@ -1,0 +1,18 @@
+:root {
+    --cream: #F5F5DC;
+    --almond-brown: #6F4E37;
+    --argan-gold: #D4AF37;
+    --text: #333;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background-color: var(--cream); color: var(--text); padding: 16px; }
+
+header { text-align: center; padding: 20px 0; }
+h1 { color: var(--almond-brown); }
+
+.product-list { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.product-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+/* ... Styles simplifiés pour la démo ... */
+button { background: var(--argan-gold); color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; }
